@@ -4,7 +4,8 @@ Personal website for **Monica Liu** built with React, TypeScript, Vite, and Tail
 
 ## Live URL
 
-- **GitHub Pages (live now):** `https://bustamonica.github.io`
+- **Custom domain:** `https://monicaliu.dev`
+- **GitHub Pages fallback:** `https://bustamonica.github.io` (redirects to `monicaliu.dev`)
 
 ## Updating Content
 
