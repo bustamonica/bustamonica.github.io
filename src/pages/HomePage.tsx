@@ -37,9 +37,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
           style={{ color: 'var(--ink-soft)' }}
         >
           <p>
-            Software engineer based in New York, working at Google on Pics —
-            Google Workspace’s AI image editor, building the core serving and
-            agent stack.
+            Software engineer based in New York, working at Google on{' '}
+            <a
+              href="https://workspace.google.com/products/pics/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              Pics
+            </a>
+            .
           </p>
 
           <p>
