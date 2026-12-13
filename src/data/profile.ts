@@ -33,6 +33,6 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
     name: 'llm-d-router',
     url: 'https://github.com/bustamonica/llm-d-router',
     summary:
-      'Open-source LLM inference router — 72× faster lock-free Go routing snapshots and zero-overhead shadow scheduling evaluation.',
+      'Contributor to llm-d, an open-source LLM inference router. Built 72x faster lock-free Go routing snapshots and zero-overhead shadow scheduling evaluation.',
   },
 ];

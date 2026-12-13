@@ -10,7 +10,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div className="fade-in">
-      {/* About — exact nanjiangwill.com 12-column asymmetric layout */}
+      {/* About */}
       <section
         aria-label="About"
         className="grid grid-cols-1 items-start gap-8 pt-[clamp(2rem,6vh,5.5rem)] md:grid-cols-12 md:gap-10 lg:gap-12"
@@ -51,17 +51,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <p>
             Currently interested in AI inference, especially LLM routing,
-            serving performance, and sandboxed code execution. I have
-            contributed to{' '}
-            <a
-              href="https://github.com/llm-d/llm-d-router"
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              llm-d
-            </a>
-            .
+            serving performance, and sandboxed code execution.
           </p>
 
           <p
@@ -89,7 +79,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Project — nanjiangwill.com quiet two-column ruled section */}
+      {/* Project */}
       <section
         aria-label="Project"
         className="mt-20 grid grid-cols-1 items-start gap-6 border-t pt-11 sm:mt-24 md:grid-cols-12 md:gap-10 lg:gap-12"
@@ -136,7 +126,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Writing — appears automatically once posts are published */}
+      {/* Writing */}
       {posts.length > 0 && (
         <section
           aria-label="Writing"

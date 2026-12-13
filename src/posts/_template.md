@@ -9,4 +9,4 @@ To publish a new blog post, copy this file to `src/posts/your-post-slug.md` (wit
 
 ## Section Heading
 
-Write in standard Markdown — **bold**, *italics*, `inline code`, [links](https://monicaliu.dev), bullet lists, quotes, and fenced code blocks all work out of the box.
+Write in standard Markdown: **bold**, *italics*, `inline code`, [links](https://monicaliu.dev), bullet lists, quotes, and fenced code blocks all work out of the box.

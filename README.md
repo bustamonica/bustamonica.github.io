@@ -1,4 +1,4 @@
-# Monica Liu — Personal Website
+# Monica Liu, Personal Website
 
 Minimalist personal website and blog at **[monicaliu.dev](https://monicaliu.dev)**, built with React, TypeScript, Vite, and Tailwind CSS and automatically deployed via GitHub Pages on push to `main`.
 
@@ -17,7 +17,7 @@ published: true
 Your essay goes here in standard Markdown.
 ```
 
-Commit and push to `main` — it will automatically appear at `https://monicaliu.dev/blog/my-first-post` and in the Writing section on the home page. (See `src/posts/_template.md` for a template; files prefixed with `_` or with `published: false` stay unpublished.)
+Commit and push to `main`, and it will automatically appear at `https://monicaliu.dev/blog/my-first-post` and in the Writing section on the home page. (See `src/posts/_template.md` for a template; files prefixed with `_` or with `published: false` stay unpublished.)
 
 ## Local Development
 

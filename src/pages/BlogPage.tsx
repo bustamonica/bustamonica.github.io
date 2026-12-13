@@ -27,7 +27,7 @@ export function BlogPage({ onNavigate }: BlogPageProps) {
           <div className="space-y-4 leading-[1.82]" style={{ color: 'var(--ink-soft)' }}>
             <p>
               Notes and essays on AI inference, serving performance, and systems
-              engineering — coming soon.
+              engineering. Coming soon.
             </p>
             <p className="text-[0.93em]" style={{ color: 'var(--ink-faint)' }}>
               In the meantime, see{' '}

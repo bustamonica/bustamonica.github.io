@@ -38,13 +38,13 @@ export function App() {
     if (path === '/') {
       document.title = PROFILE.name;
     } else if (path === '/blog') {
-      document.title = `blog — ${PROFILE.name}`;
+      document.title = `blog | ${PROFILE.name}`;
     } else if (path.startsWith('/blog/')) {
       const slug = path.slice('/blog/'.length);
       const post = getPostBySlug(slug);
       document.title = post
-        ? `${post.title} — ${PROFILE.name}`
-        : `blog — ${PROFILE.name}`;
+        ? `${post.title} | ${PROFILE.name}`
+        : `blog | ${PROFILE.name}`;
     } else {
       document.title = PROFILE.name;
     }
