@@ -51,8 +51,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <p>
             Currently interested in AI inference, especially LLM routing,
-            serving performance, and sandboxed code execution. Outside work, I
-            contribute to{' '}
+            serving performance, and sandboxed code execution. I contribute to{' '}
             <a
               href="https://github.com/bustamonica/llm-d-router"
               target="_blank"
@@ -88,6 +87,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </a>
             , a platform for connecting external source code repositories and
             developer tools to Google Cloud.
+          </p>
+
+          <p
+            className="text-[0.93em] leading-[1.8]"
+            style={{ color: 'var(--ink-faint)' }}
+          >
+            Outside of work, I love dancing, reading, and walking my dog.
           </p>
 
           {/* Inline lowercase social row */}
