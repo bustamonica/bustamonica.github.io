@@ -80,7 +80,7 @@ export const EXPERIENCE: ExperienceRow[] = [
     organization: 'Google Cloud — Developer Connect',
     role: 'Software Engineer',
     summary:
-      'Built multi-region git event encryption (25M+ events/day across 40+ regions), HTTP connectors on a multi-tenant egress proxy (3.5M+ req/day), GitLab/Bitbucket integrations, and a shared OAuth 2.0 service for enterprise and private-VPC tools.',
+      'Built integrations and infrastructure for connecting third-party source code repositories and developer tools to Google Cloud.',
   },
   {
     period: 'Education',

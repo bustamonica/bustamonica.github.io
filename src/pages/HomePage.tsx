@@ -20,9 +20,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </p>
 
         <p>
-          Previously, I worked on Google Cloud Developer Connect on multi-region
-          git event infrastructure, multi-tenant VPC egress proxies, and shared
-          OAuth services.
+          Previously, I worked on{' '}
+          <a
+            href="https://cloud.google.com/developer-connect"
+            target="_blank"
+            rel="noreferrer"
+            className="bio-link"
+          >
+            Google Cloud Developer Connect
+          </a>
+          , a platform for connecting external source code repositories and
+          developer tools to Google Cloud.
         </p>
 
         <p>
