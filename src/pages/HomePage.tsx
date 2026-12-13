@@ -51,7 +51,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <p>
             Currently interested in AI inference, especially LLM routing,
-            serving performance, and sandboxed code execution.
+            serving performance, and sandboxed code execution. I have
+            contributed to{' '}
+            <a
+              href="https://github.com/llm-d/llm-d-router"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              llm-d
+            </a>
+            .
           </p>
 
           <p
