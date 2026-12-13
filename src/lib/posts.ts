@@ -135,6 +135,24 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+function parseTableRow(line: string): string[] {
+  const trimmed = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return trimmed.split('|').map((cell) => cell.trim());
+}
+
+function isTableSeparator(line: string): boolean {
+  const cells = parseTableRow(line);
+  return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c));
+}
+
+function parseTableAlignments(line: string): Array<'left' | 'center' | 'right'> {
+  return parseTableRow(line).map((cell) => {
+    if (cell.startsWith(':') && cell.endsWith(':')) return 'center';
+    if (cell.endsWith(':')) return 'right';
+    return 'left';
+  });
+}
+
 export function renderMarkdown(markdown: string): ReactNode[] {
   const lines = markdown.split(/\r?\n/);
   const elements: ReactNode[] = [];
@@ -146,6 +164,96 @@ export function renderMarkdown(markdown: string): ReactNode[] {
 
     if (!line.trim()) {
       i++;
+      continue;
+    }
+
+    if (/^---+$/.test(line.trim())) {
+      elements.push(createElement('hr', { key: `b-${blockKey++}` }));
+      i++;
+      continue;
+    }
+
+    const imgMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch && isSafeHref(imgMatch[2])) {
+      const alt = imgMatch[1];
+      const src = imgMatch[2].trim();
+      elements.push(
+        createElement(
+          'figure',
+          { key: `b-${blockKey++}` },
+          createElement('img', { src, alt, loading: 'lazy' }),
+          alt ? createElement('figcaption', null, alt) : null
+        )
+      );
+      i++;
+      continue;
+    }
+
+    if (
+      line.includes('|') &&
+      i + 1 < lines.length &&
+      isTableSeparator(lines[i + 1])
+    ) {
+      const headers = parseTableRow(line);
+      const alignments = parseTableAlignments(lines[i + 1]);
+      i += 2;
+      const bodyRows: string[][] = [];
+      while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
+        bodyRows.push(parseTableRow(lines[i]));
+        i++;
+      }
+      const keyBase = `tbl-${blockKey++}`;
+      elements.push(
+        createElement(
+          'div',
+          { key: keyBase, className: 'table-wrap' },
+          createElement(
+            'table',
+            null,
+            createElement(
+              'thead',
+              null,
+              createElement(
+                'tr',
+                null,
+                headers.map((h, colIdx) =>
+                  createElement(
+                    'th',
+                    {
+                      key: `${keyBase}-h-${colIdx}`,
+                      style: { textAlign: alignments[colIdx] ?? 'left' },
+                    },
+                    renderInline(h, `${keyBase}-hi-${colIdx}`)
+                  )
+                )
+              )
+            ),
+            createElement(
+              'tbody',
+              null,
+              bodyRows.map((row, rowIdx) =>
+                createElement(
+                  'tr',
+                  { key: `${keyBase}-r-${rowIdx}` },
+                  headers.map((_, colIdx) =>
+                    createElement(
+                      'td',
+                      {
+                        key: `${keyBase}-c-${rowIdx}-${colIdx}`,
+                        style: { textAlign: alignments[colIdx] ?? 'left' },
+                      },
+                      renderInline(
+                        row[colIdx] ?? '',
+                        `${keyBase}-ci-${rowIdx}-${colIdx}`
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+      );
       continue;
     }
 
@@ -241,6 +349,9 @@ export function renderMarkdown(markdown: string): ReactNode[] {
       !lines[i].startsWith('## ') &&
       !lines[i].startsWith('### ') &&
       !lines[i].startsWith('> ') &&
+      !/^---+$/.test(lines[i].trim()) &&
+      !/^!\[[^\]]*\]\([^)]+\)$/.test(lines[i].trim()) &&
+      !(lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) &&
       !/^[-*]\s+/.test(lines[i]) &&
       !/^\d+\.\s+/.test(lines[i])
     ) {
