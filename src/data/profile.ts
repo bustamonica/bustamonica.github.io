@@ -8,14 +8,6 @@ export interface OpenSourceRow {
   tag?: string;
 }
 
-export interface ExperienceRow {
-  period: string;
-  organization: string;
-  role: string;
-  location?: string;
-  summary: string;
-}
-
 export const PROFILE = {
   name: 'Monica Liu',
   location: 'New York',
@@ -51,41 +43,5 @@ export const OPEN_SOURCE: OpenSourceRow[] = [
       'Accelerated per-request LLM routing snapshots 72× (254 µs → 3.5 µs) and reduced Go heap allocations by 96% across 100-endpoint clusters using a lock-free copy-on-write design.',
       'Designed and built Shadow Scheduling Evaluation so operators can evaluate new KV-cache and load-balancing policies on live traffic with zero overhead when disabled.',
     ],
-  },
-  {
-    date: '2020 Nov',
-    name: 'xeros',
-    title: 'xeros: Lightweight operating system kernel.',
-    url: 'https://github.com/bustamonica/xeros',
-    tag: 'github',
-    summary:
-      'Operating system kernel written in C and x86 assembly implementing preemptive multitasking, system calls, IPC, and device drivers.',
-    details: [
-      'Implemented process scheduling, interrupt dispatch, inter-process communication, and low-level memory management.',
-    ],
-  },
-];
-
-export const EXPERIENCE: ExperienceRow[] = [
-  {
-    period: '2026 –',
-    organization: 'Google Workspace — Pics',
-    role: 'Software Engineer',
-    location: 'New York',
-    summary:
-      'Founding engineer on Pics, Google Workspace’s AI image editor. Building the core serving and agent stack (40% lower p95 edit latency, 15% lower model compute cost, first MCP server and CLI across Workspace workflows).',
-  },
-  {
-    period: '2021 – 26',
-    organization: 'Google Cloud — Developer Connect',
-    role: 'Software Engineer',
-    summary:
-      'Built integrations and infrastructure for connecting third-party source code repositories and developer tools to Google Cloud.',
-  },
-  {
-    period: 'Education',
-    organization: 'University of British Columbia',
-    role: 'B.A. in Computer Science',
-    summary: '',
   },
 ];
