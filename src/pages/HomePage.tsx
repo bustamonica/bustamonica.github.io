@@ -57,21 +57,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
           .
         </p>
 
-        <p>
-          I am starting to write notes and essays on my{' '}
-          <a
-            href="/blog"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/blog');
-            }}
-            className="bio-link"
-          >
-            blog
-          </a>
-          .
-        </p>
-
         <p className="pt-1">
           <a
             href={PROFILE.githubUrl}
