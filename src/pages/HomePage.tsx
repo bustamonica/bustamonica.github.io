@@ -9,28 +9,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const posts = getPublishedPosts();
 
   return (
-    <div className="mx-auto max-w-[680px] px-6 pb-24 sm:px-8">
-      {/* Intro prose — jasonwei.net cadence */}
-      <section className="space-y-4 text-[19px] leading-[1.68] text-black">
+    <div className="mx-auto max-w-[720px] px-6 pb-24 sm:px-8">
+      {/* Intro prose — exact jasonwei.net rhythm */}
+      <section className="max-w-[560px] space-y-[14px] text-black">
+        <p>I am a software engineer based in New York, working at Google.</p>
+
         <p>
-          I am a software engineer based in New York, working at Google.
+          I am currently working on Pics, Google Workspace’s AI image editor,
+          where I build the core serving and agent stack.
         </p>
 
         <p>
-          I am currently working on <strong>Pics</strong>, Google Workspace’s AI
-          image editor, where I build the core serving and agent stack.
+          Previously, I worked on Google Cloud Developer Connect on multi-region
+          git event infrastructure, multi-tenant VPC egress proxies, and shared
+          OAuth services.
         </p>
 
         <p>
-          Previously, I worked on <strong>Google Cloud Developer Connect</strong>{' '}
-          on multi-region git event infrastructure, multi-tenant VPC egress
-          proxies, and shared OAuth services.
-        </p>
-
-        <p>
-          I am currently interested in <strong>AI inference</strong> — especially
-          LLM routing, serving performance, and sandboxed code execution. Outside
-          work, I contribute to{' '}
+          I am currently interested in AI inference — especially LLM routing,
+          serving performance, and sandboxed code execution. Outside work, I
+          contribute to{' '}
           <a
             href="https://github.com/bustamonica/llm-d-router"
             target="_blank"
@@ -66,7 +64,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           .
         </p>
 
-        <p className="pt-2 text-[18px]">
+        <p className="pt-1">
           <a
             href={PROFILE.githubUrl}
             target="_blank"
@@ -75,11 +73,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           >
             GitHub
           </a>
-          <span className="mx-2 text-neutral-400">/</span>
+          {' / '}
           <a href={`mailto:${PROFILE.email}`} className="bio-link">
             Email
           </a>
-          <span className="mx-2 text-neutral-400">/</span>
+          {' / '}
           <a
             href="/blog"
             onClick={(e) => {
@@ -93,19 +91,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </p>
       </section>
 
-      {/* Open Source — jasonwei.net date-table style */}
+      {/* Open Source — jasonwei.net Papers table format */}
       <section className="mt-14">
-        <h2 className="font-display mb-3 text-[25px] font-normal tracking-[-0.01em] text-black">
+        <h2 className="mb-1.5 font-serif text-[25.5px] leading-[1.2] font-normal text-black sm:text-[28.5px]">
           Open Source
         </h2>
         <table className="w-full border-collapse">
           <tbody>
-            {OPEN_SOURCE.map((item) => (
+            {OPEN_SOURCE.map((item, idx) => (
               <tr key={item.name} className="align-baseline">
-                <td className="w-[78px] py-1.5 pr-3 text-left text-[13.5px] whitespace-nowrap text-neutral-700">
+                <td
+                  className={`w-[68px] pr-[10px] pb-[4px] text-left text-[0.72em] whitespace-nowrap text-black ${
+                    idx === 0 ? 'pt-[6px]' : ''
+                  }`}
+                >
                   {item.date}
                 </td>
-                <td className="py-1.5 text-[18.5px] leading-[1.55]">
+                <td
+                  className={`pb-[4px] leading-[1.3] ${
+                    idx === 0 ? 'pt-[6px]' : ''
+                  }`}
+                >
                   <a
                     href={item.url}
                     target="_blank"
@@ -119,7 +125,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       href={item.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="aux-link text-[16.5px]"
+                      className="aux-link"
                     >
                       ({item.tag})
                     </a>
@@ -131,27 +137,33 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </table>
       </section>
 
-      {/* Experience — compact date-table */}
-      <section className="mt-12">
-        <h2 className="font-display mb-3 text-[25px] font-normal tracking-[-0.01em] text-black">
+      {/* Experience — jasonwei.net Talks & Media table format */}
+      <section className="mt-[52px]">
+        <h2 className="mb-1.5 font-serif text-[25.5px] leading-[1.2] font-normal text-black sm:text-[28.5px]">
           Experience
         </h2>
         <table className="w-full border-collapse">
           <tbody>
-            {EXPERIENCE.map((row) => (
+            {EXPERIENCE.map((row, idx) => (
               <tr key={row.organization} className="align-baseline">
-                <td className="w-[78px] py-1.5 pr-3 text-left text-[13.5px] whitespace-nowrap text-neutral-700">
+                <td
+                  className={`w-[68px] pr-[10px] pb-[6px] text-left text-[0.72em] whitespace-nowrap text-black ${
+                    idx === 0 ? 'pt-[6px]' : ''
+                  }`}
+                >
                   {row.period}
                 </td>
-                <td className="py-1.5 text-[18.5px] leading-[1.55] text-black">
-                  <span className="font-medium">{row.organization}</span>
-                  {row.role ? (
-                    <span className="text-neutral-700">, {row.role}</span>
-                  ) : null}
+                <td
+                  className={`pb-[6px] leading-[1.3] text-black ${
+                    idx === 0 ? 'pt-[6px]' : ''
+                  }`}
+                >
+                  <span>{row.organization}</span>
+                  {row.role ? <span>, {row.role}</span> : null}.
                   {row.summary ? (
-                    <p className="mt-0.5 text-[16.5px] leading-[1.55] text-neutral-600">
+                    <span className="mt-0.5 block text-[0.9em] leading-[1.35]">
                       {row.summary}
-                    </p>
+                    </span>
                   ) : null}
                 </td>
               </tr>
@@ -160,20 +172,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </table>
       </section>
 
-      {/* Recent Writing — automatically shown once posts are published */}
+      {/* Writing — appears automatically once posts are published */}
       {posts.length > 0 && (
-        <section className="mt-12">
-          <h2 className="font-display mb-3 text-[25px] font-normal tracking-[-0.01em] text-black">
+        <section className="mt-[52px]">
+          <h2 className="mb-1.5 font-serif text-[25.5px] leading-[1.2] font-normal text-black sm:text-[28.5px]">
             Writing
           </h2>
           <table className="w-full border-collapse">
             <tbody>
-              {posts.map((post) => (
+              {posts.map((post, idx) => (
                 <tr key={post.slug} className="align-baseline">
-                  <td className="w-[78px] py-1.5 pr-3 text-left text-[13.5px] whitespace-nowrap text-neutral-700">
+                  <td
+                    className={`w-[68px] pr-[10px] pb-[4px] text-left text-[0.72em] whitespace-nowrap text-black ${
+                      idx === 0 ? 'pt-[6px]' : ''
+                    }`}
+                  >
                     {post.displayDate}
                   </td>
-                  <td className="py-1.5 text-[18.5px] leading-[1.55]">
+                  <td
+                    className={`pb-[4px] leading-[1.3] ${
+                      idx === 0 ? 'pt-[6px]' : ''
+                    }`}
+                  >
                     <a
                       href={`/blog/${post.slug}`}
                       onClick={(e) => {

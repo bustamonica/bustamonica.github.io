@@ -63,7 +63,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-[#f4f4f3] text-black">
       <Header currentPath={path} onNavigate={navigate} />
       <main>{renderPage()}</main>
     </div>

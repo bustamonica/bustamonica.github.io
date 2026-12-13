@@ -18,19 +18,19 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="mx-auto flex w-full max-w-[1040px] items-baseline justify-between px-6 pt-9 pb-10 sm:px-10 sm:pt-11 sm:pb-14">
+    <header className="mx-auto flex w-full max-w-[1400px] items-baseline justify-between px-6 pt-7 pb-11 sm:px-14 sm:pt-9 sm:pb-16">
       <a
         href="/"
         onClick={(e) => {
           e.preventDefault();
           onNavigate('/');
         }}
-        className="font-display text-[30px] leading-none font-normal tracking-[-0.01em] text-black no-underline sm:text-[34px]"
+        className="font-display text-[24px] leading-[1.4] font-normal tracking-[0.01em] text-black no-underline sm:text-[31px]"
       >
         {PROFILE.name}
       </a>
 
-      <nav className="flex items-center gap-6 sm:gap-8" aria-label="Primary">
+      <nav className="flex items-center gap-[18px]" aria-label="Primary">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.path);
           return (
@@ -42,8 +42,8 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 onNavigate(item.path);
               }}
               aria-current={active ? 'page' : undefined}
-              className={`pb-0.5 text-[18px] leading-none text-black no-underline transition-opacity hover:opacity-65 ${
-                active ? 'border-b border-black' : 'border-b border-transparent'
+              className={`py-[2px] text-[17px] leading-[1.2] text-black no-underline sm:text-[19px] ${
+                active ? 'border-b border-black' : ''
               }`}
             >
               {item.label}

@@ -11,8 +11,8 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
 
   if (!post) {
     return (
-      <div className="mx-auto max-w-[680px] px-6 pb-24 sm:px-8">
-        <h1 className="font-display text-[34px] font-normal text-black">
+      <div className="mx-auto max-w-[720px] px-6 pb-24 sm:px-8">
+        <h1 className="font-display text-[28px] font-normal text-[#3f3f6d]">
           Post not found
         </h1>
         <p className="mt-4">
@@ -32,26 +32,26 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
   }
 
   return (
-    <article className="mx-auto max-w-[680px] px-6 pb-24 sm:px-8">
-      <div className="text-[15px] text-neutral-600">
+    <article className="mx-auto max-w-[660px] px-6 pb-24 sm:px-8">
+      <div className="text-[16px] text-black">
         <span>{PROFILE.name}</span>
         {post.displayDate && (
           <>
-            <span className="mx-2">·</span>
-            <span>{post.displayDate}</span>
+            {' · '}
+            <time>{post.displayDate}</time>
           </>
         )}
       </div>
 
-      <h1 className="font-display mt-2 text-[38px] leading-[1.18] font-normal text-black sm:text-[42px]">
+      <h1 className="font-display mt-2 text-[32px] leading-[1.25] font-normal tracking-[0.01em] text-[#3f3f6d] sm:text-[38px]">
         {post.title}
       </h1>
 
-      <div className="prose-essay mt-8 text-[19px] leading-[1.7] text-black">
+      <div className="prose-essay mt-7 text-black">
         {renderMarkdown(post.content)}
       </div>
 
-      <div className="mt-14 border-t border-neutral-200 pt-6 text-[17px]">
+      <div className="mt-12 text-[17px]">
         <a
           href="/blog"
           onClick={(e) => {
