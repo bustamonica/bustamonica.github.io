@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { PROFILE } from './data/profile';
 import { getPostBySlug } from './lib/posts';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { HomePage } from './pages/HomePage';
-import { ProjectsPage } from './pages/ProjectsPage';
 
 function normalizePath(pathname: string): string {
   const cleaned = pathname.replace(/\/+$/, '');
@@ -37,21 +37,20 @@ export function App() {
   useEffect(() => {
     if (path === '/') {
       document.title = PROFILE.name;
-    } else if (path === '/projects') {
-      document.title = `Projects — ${PROFILE.name}`;
     } else if (path === '/blog') {
-      document.title = `Blog — ${PROFILE.name}`;
+      document.title = `blog — ${PROFILE.name}`;
     } else if (path.startsWith('/blog/')) {
       const slug = path.slice('/blog/'.length);
       const post = getPostBySlug(slug);
-      document.title = post ? `${post.title} — ${PROFILE.name}` : `Blog — ${PROFILE.name}`;
+      document.title = post
+        ? `${post.title} — ${PROFILE.name}`
+        : `blog — ${PROFILE.name}`;
+    } else {
+      document.title = PROFILE.name;
     }
   }, [path]);
 
   const renderPage = () => {
-    if (path === '/projects') {
-      return <ProjectsPage />;
-    }
     if (path === '/blog') {
       return <BlogPage onNavigate={navigate} />;
     }
@@ -63,9 +62,12 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f4f3] text-black">
+    <div className="flex min-h-dvh flex-col">
       <Header currentPath={path} onNavigate={navigate} />
-      <main>{renderPage()}</main>
+      <main className="mx-auto w-full max-w-[960px] flex-1 px-[clamp(1.25rem,4vw,3rem)]">
+        {renderPage()}
+      </main>
+      <Footer />
     </div>
   );
 }

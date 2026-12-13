@@ -11,11 +11,9 @@ function githubPagesSpaFallback(): Plugin {
       const distDir = resolve(__dirname, 'dist');
       const indexHtml = resolve(distDir, 'index.html');
       copyFileSync(indexHtml, resolve(distDir, '404.html'));
-      for (const route of ['projects', 'blog']) {
-        const dir = resolve(distDir, route);
-        mkdirSync(dir, { recursive: true });
-        copyFileSync(indexHtml, resolve(dir, 'index.html'));
-      }
+      const blogDir = resolve(distDir, 'blog');
+      mkdirSync(blogDir, { recursive: true });
+      copyFileSync(indexHtml, resolve(blogDir, 'index.html'));
     },
   };
 }

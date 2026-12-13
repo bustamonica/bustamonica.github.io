@@ -1,11 +1,14 @@
-export interface OpenSourceRow {
+export interface OpenSourceItem {
   date: string;
   name: string;
-  title: string;
   url: string;
   summary: string;
-  details: string[];
-  tag?: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  external?: boolean;
 }
 
 export const PROFILE = {
@@ -13,35 +16,30 @@ export const PROFILE = {
   location: 'New York',
   email: 'lwylwy210@gmail.com',
   githubUrl: 'https://github.com/bustamonica',
-  githubHandle: 'bustamonica',
+  linkedinUrl: 'https://www.linkedin.com/in/monica-liu-1b89921ab/',
+  xUrl: 'https://x.com/MonicaLiu671289',
 };
 
-export const OPEN_SOURCE: OpenSourceRow[] = [
+export const SOCIAL_LINKS: SocialLink[] = [
+  { label: 'x', href: PROFILE.xUrl, external: true },
+  { label: 'linkedin', href: PROFILE.linkedinUrl, external: true },
+  { label: 'github', href: PROFILE.githubUrl, external: true },
+  { label: 'email', href: `mailto:${PROFILE.email}`, external: false },
+];
+
+export const OPEN_SOURCE: OpenSourceItem[] = [
   {
-    date: '2026 Dec',
+    date: '2026',
     name: 'micro-sandbox-bench',
-    title: 'micro-sandbox-bench: Cold-start, memory, and kernel-isolation benchmark for Linux micro-sandboxes.',
     url: 'https://github.com/bustamonica/micro-sandbox-bench',
-    tag: 'github',
     summary:
-      'Concurrent Go + Python harness evaluating bubblewrap (+ compiled cBPF seccomp & overlayfs CoW), gVisor (+ checkpoint/restore & single-use warm pool), and Firecracker across 1,000 parallel code-execution runs.',
-    details: [
-      'Single-use pre-warmed gVisor pool hits 15.3 ms p50 (12.6× faster than cold gVisor) with 12/12 kernel isolation.',
-      'Compiled zero-dependency Linux cBPF seccomp filter closing host dmesg leaks at ~0% latency tax, plus a DNS-rebinding-safe UDS egress proxy blocking 7/7 SSRF vectors.',
-      'Atomic cgroup v2 ceilings via clone3(CLONE_INTO_CGROUP) containing fork bombs, OOM bombs, and noisy-neighbor tail latency.',
-    ],
+      'Cold-start latency, PSS memory, cBPF seccomp isolation, and cgroup v2 containment benchmark across bubblewrap, gVisor, and Firecracker.',
   },
   {
     date: '2026',
     name: 'llm-d-router',
-    title: 'llm-d-router: Lock-free routing snapshots and shadow scheduling for LLM inference.',
     url: 'https://github.com/bustamonica/llm-d-router',
-    tag: 'github',
     summary:
-      'Open-source contributor to the llm-d inference router for distributed LLM serving clusters.',
-    details: [
-      'Accelerated per-request LLM routing snapshots 72× (254 µs → 3.5 µs) and reduced Go heap allocations by 96% across 100-endpoint clusters using a lock-free copy-on-write design.',
-      'Designed and built Shadow Scheduling Evaluation so operators can evaluate new KV-cache and load-balancing policies on live traffic with zero overhead when disabled.',
-    ],
+      'Open-source LLM inference router — 72× faster lock-free Go routing snapshots and zero-overhead shadow scheduling evaluation.',
   },
 ];

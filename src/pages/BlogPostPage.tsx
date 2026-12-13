@@ -1,4 +1,3 @@
-import { PROFILE } from '../data/profile';
 import { getPostBySlug, renderMarkdown } from '../lib/posts';
 
 interface BlogPostPageProps {
@@ -11,57 +10,58 @@ export function BlogPostPage({ slug, onNavigate }: BlogPostPageProps) {
 
   if (!post) {
     return (
-      <div className="mx-auto max-w-[720px] px-6 pb-24 sm:px-8">
-        <h1 className="font-display text-[28px] font-normal text-[#3f3f6d]">
-          Post not found
-        </h1>
-        <p className="mt-4">
+      <section className="fade-in grid grid-cols-1 gap-8 pt-[clamp(2rem,6vh,5.5rem)] md:grid-cols-12 md:gap-10 lg:gap-12">
+        <div className="md:col-span-3">
           <a
             href="/blog"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/blog');
             }}
-            className="bio-link"
+            className="text-link text-[12.5px]"
           >
-            ← Back to Blog
+            ← blog
           </a>
-        </p>
-      </div>
+        </div>
+        <div className="md:col-span-9">
+          <p style={{ color: 'var(--ink-soft)' }}>Post not found.</p>
+        </div>
+      </section>
     );
   }
 
   return (
-    <article className="mx-auto max-w-[660px] px-6 pb-24 sm:px-8">
-      <div className="text-[16px] text-black">
-        <span>{PROFILE.name}</span>
+    <article className="fade-in grid grid-cols-1 items-start gap-8 pt-[clamp(2rem,6vh,5.5rem)] md:grid-cols-12 md:gap-10 lg:gap-12">
+      <div className="space-y-3 md:col-span-3">
         {post.displayDate && (
-          <>
-            {' · '}
-            <time>{post.displayDate}</time>
-          </>
+          <time
+            className="block font-mono text-[11.5px]"
+            style={{ color: 'var(--ink-faint)' }}
+          >
+            {post.displayDate}
+          </time>
         )}
-      </div>
-
-      <h1 className="font-display mt-2 text-[32px] leading-[1.25] font-normal tracking-[0.01em] text-[#3f3f6d] sm:text-[38px]">
-        {post.title}
-      </h1>
-
-      <div className="prose-essay mt-7 text-black">
-        {renderMarkdown(post.content)}
-      </div>
-
-      <div className="mt-12 text-[17px]">
         <a
           href="/blog"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/blog');
           }}
-          className="bio-link"
+          className="text-link inline-block text-[12.5px]"
         >
-          ← Back to Blog
+          ← blog
         </a>
+      </div>
+
+      <div className="md:col-span-9">
+        <h1
+          className="text-[22px] leading-[1.35] font-medium tracking-[-0.02em] sm:text-[26px]"
+          style={{ color: 'var(--ink)' }}
+        >
+          {post.title}
+        </h1>
+
+        <div className="prose-essay mt-7">{renderMarkdown(post.content)}</div>
       </div>
     </article>
   );
