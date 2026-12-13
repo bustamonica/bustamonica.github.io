@@ -1,30 +1,28 @@
 # Monica Liu — Personal Website
 
-Personal website for **Monica Liu** built with React, TypeScript, Vite, and Tailwind CSS, automatically deployed to GitHub Pages on every push to `main`.
+Minimalist personal website and blog at **[monicaliu.dev](https://monicaliu.dev)**, built with React, TypeScript, Vite, and Tailwind CSS and automatically deployed via GitHub Pages on push to `main`.
 
-## Live URL
+## Writing a New Blog Post
 
-- **Custom domain:** `https://monicaliu.dev`
-- **GitHub Pages fallback:** `https://bustamonica.github.io` (redirects to `monicaliu.dev`)
+Create a Markdown file in `src/posts/` (for example `src/posts/my-first-post.md`) with frontmatter:
 
-## Updating Content
+```markdown
+---
+title: My First Post on AI Inference
+date: 2026-12-15
+summary: Short excerpt shown on /blog.
+published: true
+---
 
-All profile copy, experience entries, metrics, projects, and benchmark data live in [`src/data/profile.ts`](src/data/profile.ts).
+Your essay goes here in standard Markdown.
+```
+
+Commit and push to `main` — it will automatically appear at `https://monicaliu.dev/blog/my-first-post` and in the Writing section on the home page. (See `src/posts/_template.md` for a template; files prefixed with `_` or with `published: false` stay unpublished.)
+
+## Local Development
 
 ```bash
 npm install
-npm run dev      # local development server
-npm run build    # type-check + production static build to dist/
+npm run dev      # local dev server
+npm run build    # typecheck + static production build to dist/
 ```
-
-## Connecting a Custom Domain (e.g. `monicaliu.dev`)
-
-1. Register a domain such as **`monicaliu.dev`** (e.g. via Cloudflare Registrar, Porkbun, or Namecheap).
-2. Add DNS records at your registrar pointing to GitHub Pages:
-   - `A` records for `@`:
-     - `185.199.108.153`
-     - `185.199.109.153`
-     - `185.199.110.153`
-     - `185.199.111.153`
-   - `CNAME` record for `www` → `bustamonica.github.io`
-3. In this repo's **Settings → Pages → Custom domain**, enter `monicaliu.dev`, save, and check **Enforce HTTPS**. (You can also commit a `public/CNAME` file containing `monicaliu.dev` so Vite includes it in every build.)

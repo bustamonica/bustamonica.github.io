@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#18181B"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FAFAF9" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="-0.5">ML</text>
+  <rect width="64" height="64" rx="8" fill="#ffffff"/>
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#191970" font-family="Georgia, 'Times New Roman', serif" font-size="34">M</text>
 </svg>
