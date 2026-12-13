@@ -30,13 +30,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const OPEN_SOURCE: OpenSourceItem[] = [
   {
     date: '2026',
-    name: 'micro-sandbox-bench',
-    url: 'https://github.com/bustamonica/micro-sandbox-bench',
-    summary:
-      'Cold-start latency, PSS memory, cBPF seccomp isolation, and cgroup v2 containment benchmark across bubblewrap, gVisor, and Firecracker.',
-  },
-  {
-    date: '2026',
     name: 'llm-d-router',
     url: 'https://github.com/bustamonica/llm-d-router',
     summary:
