@@ -76,23 +76,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
             className="text-[0.93em] leading-[1.8]"
             style={{ color: 'var(--ink-faint)' }}
           >
-            Previously worked on{' '}
-            <a
-              href="https://docs.cloud.google.com/developer-connect/docs/overview"
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              Google Cloud Developer Connect
-            </a>
-            , a platform for connecting external source code repositories and
-            developer tools to Google Cloud.
-          </p>
-
-          <p
-            className="text-[0.93em] leading-[1.8]"
-            style={{ color: 'var(--ink-faint)' }}
-          >
             Outside of work, I love dancing, reading, and walking my dog.
           </p>
 
