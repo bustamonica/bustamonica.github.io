@@ -78,7 +78,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           >
             Previously worked on{' '}
             <a
-              href="https://cloud.google.com/developer-connect"
+              href="https://docs.cloud.google.com/developer-connect/docs/overview"
               target="_blank"
               rel="noreferrer"
               className="text-link"
