@@ -114,9 +114,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Open Source — nanjiangwill.com quiet two-column ruled section */}
+      {/* Project — nanjiangwill.com quiet two-column ruled section */}
       <section
-        aria-label="Open source"
+        aria-label="Project"
         className="mt-20 grid grid-cols-1 items-start gap-6 border-t pt-11 sm:mt-24 md:grid-cols-12 md:gap-10 lg:gap-12"
         style={{ borderColor: 'var(--rule)' }}
       >
@@ -124,7 +124,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           className="text-[12px] leading-[18px] font-normal md:col-span-3"
           style={{ color: 'var(--ink-faint)' }}
         >
-          open source
+          project
         </h2>
 
         <div className="md:col-span-9">
